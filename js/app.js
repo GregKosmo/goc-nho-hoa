@@ -106,24 +106,7 @@ Sincerely,
 {{name}}`,
         },
         {
-          label: '2 · Hỏi về chương trình Master/PhD',
-          tip: 'Hỏi cụ thể xem giáo sư có nhận học viên mới không, và chứng tỏ bạn hợp hướng nghiên cứu.',
-          text:
-`Subject: Question about your research group – prospective graduate applicant
-
-Dear Professor {{prof}},
-
-I am {{name}}, {{school}} majoring in {{major}}. I am planning to apply to your department, and I am very interested in your work, especially {{paper}}, and {{why}}.
-
-My background includes {{skills}}. Are you currently accepting new graduate students for the coming year? If so, I would love to learn more about your group and how I might fit.
-
-I have attached my CV. Thank you very much for your time.
-
-Best regards,
-{{name}}`,
-        },
-        {
-          label: '3 · Gửi lại sau 1–2 tuần',
+          label: '2 · Gửi lại sau 1–2 tuần',
           tip: 'Giáo sư bận chứ không phải từ chối. Gửi lại một lần, ngắn, đừng làm phiền quá.',
           text:
 `Subject: Re: Prospective research assistant – {{name}}
@@ -141,14 +124,18 @@ Best regards,
     },
 
     cover: {
+      perTab: true, // chỉ hiện các ô mà mẫu đang mở có dùng
       fields: [
         ['name', 'Tên của bạn', 'Thu Pham'],
         ['company', 'Công ty', 'Acme Health'],
         ['role', 'Vị trí', 'Data Analyst Intern'],
         ['why', 'Điều bạn thích ở công ty', 'your mission to make healthcare more accessible'],
         ['story', 'Một trải nghiệm nổi bật (1 câu)', 'I led a team of four to analyze patient survey data and cut report time by 30%'],
+        ['lesson', 'Bài học bạn rút ra từ trải nghiệm đó', 'how to explain data clearly to people outside my field'],
         ['skills', 'Kỹ năng khớp với JD', 'Python, SQL, and clear communication'],
         ['contact', 'Email / số điện thoại', 'you@university.edu'],
+        ['interviewer', 'Tên người phỏng vấn', 'Emily'],
+        ['topic', 'Điều hai bên đã nói mà bạn thấy hay', 'how your team uses patient data to improve care'],
       ],
       tabs: [
         {
@@ -159,7 +146,7 @@ Best regards,
 
 I am excited to apply for the {{role}} position at {{company}}. I have long admired {{why}}, and I would love to contribute to that work.
 
-In my recent experience, {{story}}. This taught me how to turn messy information into clear decisions, and I bring {{skills}} to the role. I am also used to learning quickly in new environments, which I developed as an international student.
+In my recent experience, {{story}}. This taught me {{lesson}}, and I bring {{skills}} to the role. I am also used to learning quickly in new environments, which I developed as an international student.
 
 I would welcome the chance to talk about how I can help {{company}}. Thank you for your time and consideration. I can be reached at {{contact}}.
 
@@ -167,18 +154,38 @@ Sincerely,
 {{name}}`,
         },
         {
-          label: 'Email nhắn người tuyển dụng',
-          tip: 'Dùng khi nhắn recruiter hoặc người referral trên LinkedIn / email. Ngắn hơn cover letter.',
+          label: 'Email cảm ơn sau phỏng vấn',
+          tip: 'Gửi trong vòng 24 giờ sau buổi phỏng vấn. Nhắc lại một điều cụ thể hai bên đã nói để họ nhớ ra bạn. Nhiều người phỏng vấn thì gửi riêng từng người.',
           text:
-`Subject: {{role}} at {{company}} – {{name}}
+`Subject: Thank you – {{role}} interview
 
-Hi,
+Hi {{interviewer}},
 
-I am {{name}}, and I recently applied for the {{role}} role at {{company}}. I am especially excited about {{why}}.
+Thank you for taking the time to talk with me about the {{role}} position at {{company}}. I really enjoyed our conversation, especially learning about {{topic}}.
 
-In brief: {{story}}. I would be glad to share more about how my background in {{skills}} fits the team.
+Our conversation made me even more excited about the role, and I believe my experience with {{skills}} would help me contribute to your team.
 
-Thank you for your time!
+Please let me know if you need anything else from me. I look forward to hearing from you.
+
+Best regards,
+{{name}}
+{{contact}}`,
+        },
+        {
+          label: 'Email sau khi bị từ chối',
+          tip: 'Gửi trong 1–2 ngày sau khi nhận tin. Lịch sự, ngắn gọn, không hỏi vặn lý do. Mục tiêu là giữ liên lạc và xin một góp ý cho lần sau.',
+          text:
+`Subject: Thank you – {{role}} at {{company}}
+
+Hi {{interviewer}},
+
+Thank you for letting me know, and for the time you spent with me during the interview process. While I am disappointed, I truly enjoyed learning about {{topic}}.
+
+If you have a moment, I would be grateful for any feedback that could help me improve for future interviews.
+
+I am still very interested in {{company}}, and I would love to be considered for future openings that fit my background. I hope we can stay in touch.
+
+Best regards,
 {{name}}
 {{contact}}`,
         },
@@ -202,15 +209,15 @@ Thank you for your time!
       fields: { prof: "Professor's last name", name: 'Your name', school: 'School / year', major: 'Major', paper: 'Paper / project of theirs you read', why: 'What you found interesting', skills: 'Relevant experience' },
       tabs: [
         ['1 · Ask to join a lab', 'Read at least one of their papers first. Clear subject line, attach your resume, 150–200 words max.'],
-        ['2 · Ask about Master/PhD', 'Ask specifically whether they are taking new students, and show you fit their research.'],
-        ['3 · Follow up in 1–2 weeks', "Professors are busy, not rejecting you. Follow up once, briefly, without pushing."],
+        ['2 · Follow up in 1–2 weeks', "Professors are busy, not rejecting you. Follow up once, briefly, without pushing."],
       ],
     },
     cover: {
-      fields: { name: 'Your name', company: 'Company', role: 'Role', why: 'What you like about the company', story: 'A standout experience (1 sentence)', skills: 'Skills that match the job description', contact: 'Email / phone' },
+      fields: { name: 'Your name', company: 'Company', role: 'Role', why: 'What you like about the company', story: 'A standout experience (1 sentence)', lesson: 'What that experience taught you', skills: 'Skills that match the job description', contact: 'Email / phone', interviewer: "Interviewer's name", topic: 'Something you enjoyed discussing' },
       tabs: [
         ['3-paragraph cover letter', 'Keep it to one page. Replace “why” and “story” with your real story; that is the part people remember.'],
-        ['Message to a recruiter', 'Use this for recruiters or referrals on LinkedIn / email. Shorter than a cover letter.'],
+        ['Thank-you after an interview', 'Send within 24 hours. Mention one specific thing you discussed so they remember you. If several people interviewed you, write to each one separately.'],
+        ['After a rejection', 'Send within 1–2 days of the news. Be polite and brief, and do not argue. The goal is to stay in touch and get feedback for next time.'],
       ],
     },
   };
@@ -224,7 +231,7 @@ Thank you for your time!
     confirm: ['Xoá hết tất cả đơn trong bảng? Không hoàn tác được nha.', 'Delete every application in the tracker? This cannot be undone.'],
     stats: [['Tổng', 'Total'], ['Đã nộp', 'Applied'], ['Phỏng vấn', 'Interviewing'], ['Offer', 'Offers']],
     csv: [['Công ty', 'Vị trí', 'Hạn nộp', 'Trạng thái', 'Link', 'Ghi chú'], ['Company', 'Role', 'Deadline', 'Status', 'Link', 'Notes']],
-    title: ['Góc nhỏ chốn cờ Hoa · công cụ cho hội du học sinh Việt Nam', 'Góc nhỏ chốn cờ Hoa · tools for Vietnamese international students'],
+    title: ['Góc nhỏ chốn cờ Hoa · Mùa tìm việc 2027', 'Góc nhỏ chốn cờ Hoa · Job-hunt season 2027'],
   };
   const u = k => UI[k][lang === 'en' ? 1 : 0];
 
@@ -279,7 +286,7 @@ Thank you for your time!
         tabsEl.children[i].textContent = lang === 'en' ? EN[key].tabs[i][0] : tb.label;
         tabsEl.children[i].setAttribute('aria-selected', String(i === active));
       });
-      def.fields.forEach(([k, , ph]) => { labelSpans[k].textContent = labelOf(k); inputs[k].placeholder = u('eg') + ph; });
+      def.fields.forEach(([k, , ph]) => { labelSpans[k].textContent = labelOf(k); inputs[k].placeholder = u('eg') + ph; inputs[k].parentElement.style.display = def.perTab && !t.text.includes('{{' + k + '}}') ? 'none' : ''; });
       tipEl.textContent = '💡 ' + (lang === 'en' ? EN[key].tabs[active][1] : t.tip);
       copyBtn.textContent = u('copy');
       // chỉ escape phần chữ tĩnh của mẫu, giá trị người dùng được escape trong fill()
