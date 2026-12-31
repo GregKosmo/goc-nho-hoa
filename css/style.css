@@ -21,6 +21,8 @@ code{font:500 .92em var(--f-body);background:var(--mark);padding:0 .3em}
 
 /* ---------- thanh trên ---------- */
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.4rem var(--gut);font-weight:500;font-size:.88rem}
+.topbar .logo{display:block;width:64px;height:64px}
+.topbar .back-stamp{margin-right:auto}
 .topbar a{color:var(--ink);text-decoration:none}
 .topbar a:hover{color:var(--red);text-decoration:underline}
 .lang{display:flex;gap:.2rem}
